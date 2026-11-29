@@ -5,7 +5,7 @@ DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 HOURS = [f"{h:02d}" for h in range(24)]
 
 @app.route("/")
-def hello_world():
+def index():
     return render_template("index.html", days=DAYS, hours=HOURS)
 
 if __name__ == "__main__": 
