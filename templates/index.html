@@ -105,6 +105,9 @@
     <div>
         <h2>Overlap Schedule (UTC)</h2>
         <p>Saved users: {{ schedules | length }}</p>
+        <form method="POST" action="/clear">
+            <button type="submit">Clear Saved</button>
+        </form>
         <table>
             <tr>
                 <th>UTC Time</th>

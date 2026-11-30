@@ -56,6 +56,8 @@ def build_overlap_map(schedules):
             overlap.setdefault(utc_slot, []).append(name)
     return overlap
 
+
+
 @app.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "POST":
@@ -79,6 +81,10 @@ def index():
     #add the variables here to send to index.html
     return render_template("index.html", days=DAYS, hours=HOURS, schedules=schedules, overlap=overlap)
 
+@app.route("/clear", methods=["POST"])
+def clear_schedules():
+    save_schedules([])
+    return redirect(url_for("index"))
 
 #this automatically opens the 5001 port when being run so easier for me to debug
 if __name__ == "__main__": 
