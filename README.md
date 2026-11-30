@@ -49,9 +49,14 @@ Then, as an added feature in a new branch, I have added a button to reset and cl
 
 
 ## Instructions to run
-List your tech stack: language, libraries, external tools, and data storage.
-Write step-by-step setup instructions for someone new to clone your repo and run it in its current state. This should include whatever a grader needs to install, as well as the commands they need in order to be able to run it. This section should also include at least one example of your project running  and some example input and output.
-Link to your video walkthrough under a "Demo" heading.
+## Instructions to run
+**1. Clone the repository and enter the project folder:**
+```bash git clone <https://github.com/annatequilaa/international-scheduler/> cd international-scheduler```
+2. Create and activate a virtual environment
+
+
+### Example input and output
+
 
 ## Roadmap
 - [x] Initialize Flask project structure and Git repository
@@ -61,5 +66,7 @@ Link to your video walkthrough under a "Demo" heading.
 - [x] Render color-coded UTC overlap table in Jinja2
 - [x] Schedule Feature: Add one-click Clear Saved button on a separate branch and merge into main
 - [ ] Add local-timezone toggle to view the overlap grid in a selected user's timezone
+
+## Demo
 
 
