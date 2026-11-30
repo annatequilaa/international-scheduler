@@ -9,9 +9,21 @@ As an international student, I always find it hard to group call my friends who 
 
 
 ## How it works
+For the front-end, an HTML web app is used, where it allows users to type their name, choose their UTC offset from a dropdown menu, and check off available 1-hour blocks on a 7-days * 24-hour table. This is the user input in this product. For the back-end, submitting the user input form sends a POST request to Flask (Python), which saves the user’s name, timezone offset, and available slot list into a file named schedules.json, and creates an empty list if the file is missing. 
 
 
-Include a "How It Works" section that gives a high-level summary of the project and embeds your system diagram as an image. If your architecture drifted from your plan during the build, update the diagram so it matches the final code.
+Then, once the POST request is sent, logic to normalize timezone is used, which converts every local “day-hh” slot into a 168-hour UTC week ((day_index * 24 + hour - offset) % 168). 
+
+
+Jinja2 combined with HTML and CSS is then used to build the function build_overlap_map() to show the overlap visualization. This renders a side-by-side table similar to the one mentioned before except it is uniterable. The table shows everything in UTC time instead of local with specific cells in the table shaded light green for 1 person and dark green for more than 2 people, with numbers in the cell reading how many are free during then. 
+
+
+Then, as an added feature in a new branch, I have added a button to reset and clear saved users and available time slots of each user. The button clears the schedules.json file completely so a new group can start fresh. 
+
+
+Diagram embed: Place ![System Diagram](assets/diagram.png) (matching your exact filename/path) right below your explanation.
+
+
 ### Tech stack 
 **Languages:**
 - Python
@@ -31,7 +43,7 @@ Include a "How It Works" section that gives a high-level summary of the project 
 **External Tools:**
 - Python and libraries’ documentation
 - VS Code
-- AI for learning unknown code
+- AI for research and learning unknown code
 
 
 
