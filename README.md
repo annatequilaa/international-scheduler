@@ -49,13 +49,19 @@ Then, as an added feature in a new branch, I have added a button to reset and cl
 
 
 ## Instructions to run
-## Instructions to run
 **1. Clone the repository and enter the project folder:**
-```bash git clone <https://github.com/annatequilaa/international-scheduler/> cd international-scheduler```
-2. Create and activate a virtual environment
+```git clone <https://github.com/annatequilaa/international-scheduler/> 
 
 
-### Example input and output
+cd international-scheduler```
+
+
+**2. Create and activate a virtual environment:**
+```python3 -m venv
+
+
+venv source venv/bin/activate```
+
 
 
 ## Roadmap
