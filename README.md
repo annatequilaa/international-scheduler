@@ -21,9 +21,7 @@ Jinja2 combined with HTML and CSS is then used to build the function build_overl
 Then, as an added feature in a new branch, I have added a button to reset and clear saved users and available time slots of each user. The button clears the schedules.json file completely so a new group can start fresh. 
 
 ### System Diagram
-
-
-![System Diagram](assets/diagram.png) (matching your exact filename/path) right below your explanation.
+![System Diagram](flowchart1.drawio.png)
 
 
 ### Tech stack 
