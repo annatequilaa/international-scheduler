@@ -79,6 +79,11 @@ Go to http://127.0.0.1:5001
 
 
 ### Example input and output
+Input 1: Name: Ann | Timezone: (GMT -5:00) | Selected Slot: Mon 10:00 (Mon-10)
+
+Input 2: Name: Bob | Timezone: (GMT +8:00) | Selected Slot: Mon 23:00 (Mon-23)
+
+Output: Both submissions normalize to Mon 15:00 UTC (Mon-15). On the right-hand Overlap Schedule (UTC) grid, the Mon / 15:00 cell turns dark green and displays 2. Clicking Clear Saved resets schedules.json to [] and clears the grid back to 0 saved users.
 
 
 
