@@ -73,6 +73,7 @@ Then, as an added feature in a new branch, I have added a button to reset and cl
 
 **4. Run the Flask application (Automatically runs on port 5001):**
 ```python3 app.py```
+
 **5. Open the web app in your browser:**
 Go to http://127.0.0.1:5001
 
