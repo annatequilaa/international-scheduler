@@ -3,13 +3,20 @@
 <head>
     <title>International Availability Scheduler</title>
     <style>
-        form{
-            margin: 24px; 
-            font-family: Arial, Helvetica, sans-serif; 
+        body {
+            margin: 24px;
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 40px;
+        }
+        form {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 16px;}
+            gap: 16px;
+        }
         table {
             border-collapse: collapse;
         }
@@ -95,5 +102,33 @@
         </table>
         <button type="submit">Save Availability</button>
     </form>
+    <div>
+        <h2>Overlap Schedule (UTC)</h2>
+        <p>Saved users: {{ schedules | length }}</p>
+        <table>
+            <tr>
+                <th>UTC Time</th>
+                {% for day in days %}
+                <th>{{ day }}</th>
+                {% endfor %}
+            </tr>
+            {% for hour in hours %}
+            <tr>
+                <td>{{ hour }}:00</td>
+                {% for day in days %}
+                    {% set slot_key = day ~ "-" ~ hour %}
+                    {% set available_users = overlap.get(slot_key, []) %}
+                    {% set count = available_users | length %}
+                    <td
+                        title="{{ available_users | join(', ') if available_users else 'No one available' }}"
+                        style="width: 48px; height: 22px; font-size: 12px; background: {% if count >= 2 %}#2e7d32{% elif count == 1 %}#c8e6c9{% else %}#fff{% endif %}; color: {% if count >= 2 %}#fff{% else %}#000{% endif %};"
+                    >
+                        {% if count > 0 %}{{ count }}{% endif %}
+                    </td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
 </body>
 </html>
