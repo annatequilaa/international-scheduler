@@ -54,12 +54,12 @@ Write step-by-step setup instructions for someone new to clone your repo and run
 Link to your video walkthrough under a "Demo" heading.
 
 ## Roadmap
-[x] Initialize Flask project structure and Git repository
-[x] Build interactive 7-day × 24-hour availability table and UTC offset dropdown
-[x] Save and load user submissions in schedules.json with missing-file fallback
-[x] Normalize local timezone offsets into a 168-hour UTC week (% 168 arithmetic)
-[x] Render color-coded UTC overlap table in Jinja2
-[x] Schedule Feature: Add one-click Clear Saved button on a separate branch and merge into main
-[ ] Add local-timezone toggle to view the overlap grid in a selected user's timezone
+- [x] Initialize Flask project structure and Git repository
+- [x] Build interactive 7-day × 24-hour availability table and UTC offset dropdown
+- [x] Save and load user submissions in schedules.json with missing-file fallback
+- [x] Normalize local timezone offsets into a 168-hour UTC week (% 168 arithmetic)
+- [x] Render color-coded UTC overlap table in Jinja2
+- [x] Schedule Feature: Add one-click Clear Saved button on a separate branch and merge into main
+- [ ] Add local-timezone toggle to view the overlap grid in a selected user's timezone
 
 
