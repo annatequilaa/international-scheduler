@@ -50,17 +50,35 @@ Then, as an added feature in a new branch, I have added a button to reset and cl
 
 ## Instructions to run
 **1. Clone the repository and enter the project folder:**
-```git clone <https://github.com/annatequilaa/international-scheduler/> 
 
 
-cd international-scheduler```
+```git clone <https://github.com/annatequilaa/international-scheduler/>``` 
+
+
+```cd international-scheduler```
+
+
 
 
 **2. Create and activate a virtual environment:**
-```python3 -m venv
+```python3 -m venv```
 
 
-venv source venv/bin/activate```
+```venv source venv/bin/activate```
+
+
+**3. Install dependencies:**
+```pip install -r requirements.txt```
+
+
+**4. Run the Flask application (Automatically runs on port 5001):**
+```python3 app.py```
+**5. Open the web app in your browser:**
+Go to http://127.0.0.1:5001
+
+
+### Example input and output
+
 
 
 
