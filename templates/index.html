@@ -123,8 +123,9 @@
                         title="{{ available_users | join(', ') if available_users else 'No one available' }}"
                         style="width: 48px; height: 22px; font-size: 12px; background: {% if count >= 2 %}#2e7d32{% elif count == 1 %}#c8e6c9{% else %}#fff{% endif %}; color: {% if count >= 2 %}#fff{% else %}#000{% endif %};"
                     >
-                        {% if count > 0 %}{{ count }}{% endif %}
+                    {% if count > 0 %}{{ count }}{% endif %}
                     </td>
+
                 {% endfor %}
             </tr>
             {% endfor %}
