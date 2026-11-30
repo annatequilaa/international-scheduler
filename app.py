@@ -23,6 +23,39 @@ def save_schedules(schedules):
     with open(DATA_FILE, "w", encoding="utf-8") as file:
         json.dump(schedules, file, indent=2)
 
+def parse_offset_hours(offset_str):
+    #get only the pure number int from the time for calculation
+    try:
+        return int(offset_str.split(":")[0])
+    except (ValueError, IndexError, AttributeError):
+        return 0
+
+
+def slot_to_utc(slot_str, offset_str):
+    day_str, hour_str = slot_str.split("-")
+    day_idx = DAYS.index(day_str)
+    hour_idx = int(hour_str)
+    offset_hours = parse_offset_hours(offset_str)
+
+    #subtract offset to make it utc (negative will become add too)
+    total_hours = 24 * len(DAYS)
+    utc_index = (day_idx * 24 + hour_idx - offset_hours) % total_hours
+    utc_day = DAYS[utc_index // 24]
+    utc_hour = utc_index % 24
+    return f"{utc_day}-{utc_hour:02d}"
+
+
+def build_overlap_map(schedules):
+    #map time to format of day-hh
+    overlap = {}
+    for entry in schedules:
+        name = entry.get("name", "Anonymous")
+        offset = entry.get("timezone_offset", "+00:00")
+        for slot in entry.get("slots", []):
+            utc_slot = slot_to_utc(slot, offset)
+            overlap.setdefault(utc_slot, []).append(name)
+    return overlap
+
 @app.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "POST":
@@ -42,8 +75,10 @@ def index():
         return redirect(url_for("index"))
 
     schedules = load_schedules()
-    #add the variables here to the availability table
-    return render_template("index.html", days=DAYS, hours=HOURS, schedules=schedules)
+    overlap = build_overlap_map(schedules)
+    #add the variables here to send to index.html
+    return render_template("index.html", days=DAYS, hours=HOURS, schedules=schedules, overlap=overlap)
+
 
 #this automatically opens the 5001 port when being run so easier for me to debug
 if __name__ == "__main__": 
